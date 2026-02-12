@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Letter for You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Georgia", serif;
+            background: #1e1e2f;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            padding: 20px;
+        }
+        #introContainer {
+            text-align: center;
+            transition: opacity 0.5s ease;
+        }
+        .intro {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        .btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+            background: #f5eeef;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            color: #1e1e2f;
+            font-weight: bold;
+        }
+        /* The Letter Paper */
+        .letter {
+            display: none; /* Starts hidden */
+            background: #fdf6e3;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 27px,
+                #d2d2d2 28px
+            );
+            color: #333;
+            padding: 40px 30px 40px 60px;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            font-size: 1.05rem;
+            line-height: 28px;
+            position: relative;
+            white-space: pre-wrap;
+            font-family: "Courier New", monospace;
+        }
+        /* Red margin line on paper */
+        .letter::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 45px;
+            width: 1px;
+            height: 100%;
+            background-color: rgba(255, 0, 0, 0.3);
+        }
+        .signature-text {
+            margin-top: 30px;
+            font-style: italic;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 1s ease;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="introContainer">
+        <div class="intro">i hope you read this, even if it's too late.</div>
+        <button class="btn" onclick="showLetter()">Read it</button>
+    </div>
+
+    <div class="letter" id="letterBox">
+        <div id="typedText"></div>
+        <div class="signature-text" id="sig">Sincerely, Me</div>
+    </div>
+
+    <script>
+        const message = "I don’t even know if you’ll ever read this.\nBut if you do… I just want you to know, I still think about you sometimes.\n\nWe both tried. We both cared. But the universe just never gave us enough space to become “us.”\n\nI just wonder… if we had met at a different point in life, would the ending have been different?\n\nAnyway, I hope you're doing okay, even though we’re not in each other’s lives anymore.\n\nHappy Valentines Day.";
+
+        function showLetter() {
+            // 1. Hide the intro container immediately
+            document.getElementById("introContainer").style.display = "none";
+
+            // 2. Show the letter box
+            const letterBox = document.getElementById("letterBox");
+            letterBox.style.display = "block";
+
+            // 3. Start typing
+            const typedTextDiv = document.getElementById("typedText");
+            let i = 0;
+
+            function typeWriter() {
+                if (i < message.length) {
+                    typedTextDiv.textContent += message.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 40);
+                } else {
+                    // Show signature when done
+                    document.getElementById("sig").style.opacity = "1";
+                }
+            }
+
+            typeWriter();
+        }
+    </script>
+</body>
+</html>
